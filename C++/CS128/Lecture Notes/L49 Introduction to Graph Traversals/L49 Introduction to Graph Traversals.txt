@@ -1,0 +1,25 @@
+Introduction to Graph Traversals
+    Traversal: Where to Begin?
+        A graph has no canonical starting vertex; choose one based on the question.
+    Reachability: Are We Connected?
+        A vertex is reachable from the start if there is a path to it.
+        A vertex reaches itself by a path of length zero.
+        An undirected graph is connected if every vertex can reach every other vertex.
+    Reachability in Directed Graphs
+        Follow edges only in their specified directions, so reachability need not be symmetric.
+    How Traversal Works: Whatever-First Search
+        A search explores the vertices reachable from its start by following edges.
+    Two Collections: to_explore and visited
+        Remove one pending entry and skip it if the vertex is already visited.
+        Otherwise mark it visited and add every neighbor in the order returned by GetNeighbors.
+    Searching by Hand
+        Two vertices can add the same neighbor before either pending entry is removed.
+    Queue or Stack: Searching the Whole Network
+        A queue removes the oldest entry; a stack removes the newest.
+        The frontier policy changes visit order but does not change the reachable set.
+    Why Check Visited?
+        Even a single undirected edge can lead back and forth indefinitely without a visited check.
+        The check ensures that each reachable vertex expands its neighbors only once.
+    Summary
+        Following neighbors cannot reach a vertex outside the reachable set.
+        Each vertex along a path from the start is eventually visited.

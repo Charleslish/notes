@@ -1,0 +1,42 @@
+Rail Search Step
+
+In this lesson, we ran whatever-first search by hand, one vertex at a time: take a vertex out of to_explore; if it is not visited, mark it visited and put every one of its neighbors into to_explore; otherwise, skip it. Everything the search does with one vertex it takes out is one step of the search. In the lesson's animations, one step covers several Steps: taking the vertex out, checking whether it is visited, and putting in each neighbor. In this activity, you will write that one step in C++ twice, as two function templates. StepQueue keeps to_explore in a std::queue, so each step takes out the vertex that has waited longest; StepStack keeps it in a std::stack, so each step takes out the vertex put in most recently. In both, visited is a std::set. Write both templates in includes/rail_search_step.hpp; because a template's definition must be visible wherever it is instantiated, each body goes in the header.
+
+This activity uses std::queue and std::stack. Before you start, look up how each one is used (cppreference.com describes both). For each, find the member function that puts an entry in, the one that reads the entry that would come out next, and the one that takes that entry out.
+
+Functions to implement
+
+The starter header already gives both templates, each with a placeholder body; you write each body.
+
+template <typename VertexType, typename EdgeType>
+VertexType StepQueue(const GraphAdjList<VertexType, EdgeType>& graph,
+                     std::queue<VertexType>& to_explore,
+                     std::set<VertexType>& visited);
+One step of whatever-first search with to_explore as a queue. Takes out the vertex at the front of to_explore, the one that has waited longest. If that vertex is not in visited, inserts it into visited and then puts every neighbor of it into to_explore, visited or not, in the order graph.GetNeighbors returns them. If the vertex is already in visited, the step skips it and changes nothing else. Returns the vertex it took out, whether it was visited or skipped.
+
+template <typename VertexType, typename EdgeType>
+VertexType StepStack(const GraphAdjList<VertexType, EdgeType>& graph,
+                     std::stack<VertexType>& to_explore,
+                     std::set<VertexType>& visited);
+The same step with to_explore as a stack. Takes out the vertex on top of to_explore, the one put in most recently. Marking, putting in and skipping work exactly as in StepQueue: an unvisited vertex is inserted into visited and every one of its neighbors goes on top, in the order graph.GetNeighbors returns them, while a visited vertex is skipped. Returns the vertex it took out, whether it was visited or skipped.
+
+How one step works
+
+Consider the four-station cycle from Searching by Hand, with to_explore as a queue, written with its front at the left as in the lesson. After DSM and CHI are marked and their neighbors put in (Step 10 of the lesson's animation), to_explore is [DET, DSM, CLE] and visited is {DSM, CHI}. A call to StepQueue takes out DET, which is not visited, so it marks DET and puts in DET's neighbors DSM and CLE, although DSM is visited and CLE is already waiting. to_explore becomes [DSM, CLE, DSM, CLE], visited becomes {DSM, CHI, DET}, and the call returns DET; this one call is Steps 11 to 14 of the animation. The next call, Steps 15 and 16, takes out DSM, which is visited, so it skips DSM: to_explore becomes [CLE, DSM, CLE], visited stays {DSM, CHI, DET}, and the call returns DSM.
+
+With to_explore as a stack, we write the top at the right. In a stack search of the same cycle, after DSM is marked and its neighbors put in (Step 6 of the animation with its Queue/Stack control on Stack), to_explore is [CHI, DET]. A call to StepStack takes out DET, marks it, and puts DSM and then CLE on top, so to_explore becomes [CHI, DSM, CLE], and the call returns DET; this one call is Steps 7 to 10 of the animation.
+
+Each call makes exactly one step, so a whole search is a series of calls: put the start vertex into an empty to_explore, then call the step function while to_explore is not empty. The tests make those calls one at a time on the lesson's graphs (the four-station cycle, the train network, the one-way network and the two-station graph DSM-CHI, from several start vertices) and check, after every call, the vertex returned, all of visited, and every entry of to_explore in order. In the one-way network, which is directed, a vertex's neighbors are its out-neighbors, the vertices its edges lead to, and those are what GetNeighbors returns. Separate tests also run the four-station cycle with long station names, such as Des Moines Central Rail Station, and with the int vertices 1 to 4 in place of the station names, and with double edge labels, so each function must be a template that works for any vertex type and any edge type. The tests never call either function with an empty to_explore or with a vertex that is not in graph.
+
+Constraints
+
+Put the neighbors into to_explore with a loop of your own; you may not use any library algorithm function, such as one that copies or searches the elements of a range, or one that calls a function on each of them.
+
+The autograder always compiles against its own copy of graph_adj_list.hpp; leave your copy of that file unchanged. src/driver.cc calls both functions on the four-station cycle and is not graded. The tests are compiled with AddressSanitizer and UndefinedBehaviorSanitizer, which report memory errors and some forms of undefined behavior; neither detects every invalid operation.
+
+Your code must compile with clang++ using the c++20 standard without errors under -Wall -Wextra -Werror -pedantic. You may include only the following headers: "graph_adj_list.hpp", <queue>, <set>, <stack>, <vector>.
+
+Files
+includes/graph_adj_list.hpp
+includes/rail_search_step.hpp
+src/driver.cc
