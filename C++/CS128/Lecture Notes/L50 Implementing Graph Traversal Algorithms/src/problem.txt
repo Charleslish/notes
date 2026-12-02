@@ -1,0 +1,71 @@
+Connected Components
+
+A search from one vertex visits every vertex reachable from it, and in an undirected graph those vertices are exactly its connected component. This activity counts components in a friendship graph and reports the size of the largest one. Friendships are undirected: if Alice and Bob are friends, the edge connects them in both directions. A friend group is a connected component, so two people are in the same friend group exactly when the friendship graph has a path between them, even when they are not friends with each other. CountGroups and LargestGroupSize each make one outer pass through the vertices and start an iterative depth-first search from each vertex that is not yet visited: the number of searches started is the number of components, and the number of vertices one search marks is the size of its component.
+
+FriendNetwork
+Public interface
+FriendNetwork() = default;
+Provided. Default constructor; graph_ initializes empty.
+
+void AddPerson(const std::string& name);
+Provided. Calls graph_.AddVertex(name).
+
+void AddFriendship(const std::string& person1,
+                   const std::string& person2);
+Provided. Calls graph_.AddEdge(person1, person2, 0); the integer label is unused.
+
+unsigned int CountGroups() const;
+Returns the number of connected components in the friendship graph. Goes through every vertex in order; whenever it reaches an unvisited vertex, runs DFS from it and increments a counter. An empty network returns 0.
+
+unsigned int LargestGroupSize() const;
+Returns the size of the largest connected component. Same outer pass as CountGroups, but tracks the number of new vertices each DFS call visits and keeps the maximum. An empty network returns 0.
+
+Private member functions
+void DFS(const std::string& start,
+         std::set<std::string>& visited) const;
+Iterative depth-first search from start. Adds every reachable vertex to visited. Must use std::stack, not recursion. The set is passed by reference so the same set can accumulate across multiple calls.
+
+Private data members
+graph_ | GraphAdjList<std::string, int> | Provided. Undirected friendship graph. Your functions read it through graph_.GetVertices() and graph_.GetNeighbors(vertex).
+
+graph_ must remain a private data member; this is graded.
+
+The autograder always compiles against its own copy of graph_adj_list.hpp; leave your copy of that file unchanged.
+
+How DFS works
+
+Push start onto a std::stack named to_explore. While to_explore is not empty, take the vertex v on top out of it with top and pop. If v is not in visited, add it to visited and push every neighbor w returned by graph_.GetNeighbors(v) onto to_explore. If v is already in visited, skip it. The search ends when to_explore is empty: after every vertex reachable from start is in visited, the entries still in to_explore are taken out and skipped. Recursion is forbidden; the search must use std::stack.
+
+How CountGroups and LargestGroupSize work
+
+Both functions make one outer pass through every vertex returned by graph_.GetVertices(), with a single visited set shared by every search. When the outer pass reaches a vertex already in visited, skip it. Otherwise, the vertex starts a new component: call DFS(vertex, visited). CountGroups increments a counter for each DFS call. LargestGroupSize records the change in visited.size() across each DFS call (one component's size) and keeps the maximum.
+
+Example
+FriendNetwork network;
+network.AddPerson("Alice");
+network.AddPerson("Bob");
+network.AddPerson("Charlie");
+network.AddPerson("Diana");
+network.AddPerson("Eve");
+
+network.AddFriendship("Alice", "Bob");
+network.AddFriendship("Bob", "Charlie");
+network.AddFriendship("Diana", "Eve");
+
+network.CountGroups();        // 2 (Alice-Bob-Charlie, Diana-Eve)
+network.LargestGroupSize();   // 3 (Alice-Bob-Charlie)
+
+Constraints
+
+Your code must compile with clang++ using the c++20 standard without errors under -Wall -Wextra -Werror -pedantic.
+
+You may include only the following headers: "friend_network.hpp", "graph_adj_list.hpp", <stack>, <set>, <string>, <vector>.
+
+Implement the search and the outer pass yourself. You may not use library search, counting, or other algorithm functions. The autograder runs your search on a path of 100000 vertices. A recursive DFS makes one nested call for each vertex on that path, which can exhaust the call stack, so the std::stack version is required.
+
+Files
+includes/friend_network.hpp
+includes/graph_adj_list.hpp
+src/driver.cc
+src/friend_network.cc
+src/solution.cc

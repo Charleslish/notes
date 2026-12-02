@@ -1,0 +1,24 @@
+Implementing Graph Traversal Algorithms
+    Whatever-First Search in C++
+        Start with one pending vertex and expand each vertex only on its first visit.
+    std::queue and std::stack
+        Use front() for a queue or top() for a stack before removing an entry with pop().
+    Breadth-First Search
+        A FIFO queue visits vertices in order of increasing distance in edges.
+    Depth-First Search
+        A LIFO stack explores the most recently added pending vertex first.
+    Alternative: Recursive Depth-First Search
+        Recursive calls share the visited set and can exhaust the call stack on long paths.
+    Improvement: Leaving Visited Neighbors Out
+        Skip inserting already visited neighbors; other pending entries may still be duplicated.
+    Parents and Paths with the Fewest Edges
+        Record the parent of each vertex on its first visit and follow parents backward to rebuild a path.
+        BFS parent chains minimize edge count; DFS parent chains need not.
+    Improvement: Stopping at a Target
+        BFS may stop at the first insertion of a target when its parent is recorded.
+    Finding Connected Components
+        In an undirected graph, start one traversal per unseen vertex in the outer pass and share one visited set.
+    Choosing How to Search
+        Use a queue for paths with the fewest edges; a stack can answer reachability questions.
+    Summary
+        Choose the pending container and stopping condition to match the question.
