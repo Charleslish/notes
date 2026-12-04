@@ -1,0 +1,25 @@
+Weighted Graph Algorithms
+    When BFS Is Not Enough
+        BFS minimizes edge count. Weighted paths are compared by their total edge weight.
+    Best-First Search
+        Use a minimum priority queue of entries containing a parent, a vertex, and a priority.
+        Skip entries for vertices that have already been settled.
+    Dijkstra's Algorithm
+        A neighbor's priority is the settled distance plus the weight of the edge to it.
+        With nonnegative weights, the first entry that settles a vertex gives its shortest distance.
+    What happens with negative edge weights
+        A negative edge can yield a shorter route to a vertex after it has been settled.
+    The shortest path from DSM to CLE
+        The route through CHI costs 675 miles; the route through DET costs 740 miles.
+    Dijkstra's Algorithm in C++
+        Use std::greater to extract the smallest priority and record each settled distance and parent.
+        The start has no parent, and unreachable vertices are absent from the result.
+    Minimum Spanning Trees
+        A spanning tree connects all vertices of a connected undirected graph without cycles.
+        A minimum spanning tree has the least total edge weight among spanning trees.
+    Prim's Algorithm
+        Give each candidate the weight of its entering edge and choose the cheapest edge crossing out of the tree.
+    Choosing Between Dijkstra's and Prim's Algorithms
+        Dijkstra minimizes distance from one start; Prim minimizes total weight of the spanning tree.
+    Summary
+        Both algorithms use a minimum priority queue and differ in how they calculate priority.

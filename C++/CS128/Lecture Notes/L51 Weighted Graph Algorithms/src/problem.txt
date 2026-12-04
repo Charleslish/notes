@@ -1,0 +1,61 @@
+GPS Navigator
+
+Implement Dijkstra's algorithm for the provided GPSNavigator class. The class models a city as an undirected, weighted graph where intersections are vertices and roads are edges with travel time as the edge weight. Dijkstra's algorithm is best-first search: to_explore is a priority queue of entries, each holding a parent, a vertex, and a priority, and the entry with the smallest priority comes out first. When an entry comes out and its vertex is not yet visited, the search marks the vertex visited, records the entry's priority as the vertex's distance and the entry's parent as the vertex's parent, and puts an entry for every neighbor into to_explore. The resulting distance map answers fastest-time queries directly; the parent map supports route reconstruction by following parents back from the destination.
+
+GPSNavigator
+Public interface
+GPSNavigator() = default;
+Provided. Default constructor; the city starts empty.
+
+void AddIntersection(const std::string& name);
+Provided. Adds an intersection as a vertex in the underlying graph.
+
+void AddRoad(const std::string& from, const std::string& to, int minutes);
+Provided. Adds an undirected road between two intersections, weighted by a non-negative travel time in minutes.
+
+int FastestTime(const std::string& from, const std::string& to) const;
+Returns the fastest travel time from from to to. Returns -1 when either intersection is missing or to is not reachable from from. Otherwise, returns 0 when the two intersections are the same.
+
+std::vector<std::string> FastestRoute(const std::string& from,
+                                      const std::string& to) const;
+Returns the fastest route as a sequence of intersection names beginning with from and ending with to. Returns an empty vector when either intersection is missing or to is not reachable from from. Otherwise, returns a single-element vector when the two intersections are the same.
+
+Private member functions
+void Dijkstra(const std::string& start,
+              std::map<std::string, int>& distances,
+              std::map<std::string, std::string>& parents) const;
+Declared in the starter; you write the body. Runs Dijkstra's algorithm from start. For each intersection the search reaches, records its minimum total travel time in distances and its parent in parents. The start has distance 0 and no entry in parents; an intersection the search never reaches has no entry in either map.
+
+Private data members
+graph_ | GraphAdjList<std::string, int> | Provided. Undirected, weighted graph of intersections and roads. Use graph_.GetVertices(), graph_.GetNeighbors(intersection), and graph_.GetEdge(from, to) to traverse and read weights.
+
+graph_ must remain a private data member; this is graded.
+
+How Dijkstra works
+
+Each entry in to_explore holds a parent, a vertex, and a priority. The provided header entry.hpp defines the entry type, the struct template template <typename VertexType, typename EdgeType> struct Entry, and an operator> that compares the priorities of two entries.
+
+Public data members of Entry
+parent | std::optional<VertexType> | The parent in the entry, or std::nullopt for the start's entry.
+vertex | VertexType | The intersection in the entry.
+priority | EdgeType | The priority of the entry: 0 for the start's entry, otherwise the parent's distance plus the travel time of the road from the parent to the vertex.
+
+Use a std::priority_queue of Entry<std::string, int> as to_explore and a std::set of visited intersections. A std::priority_queue gives its largest entry first, so pass std::greater as the third template argument; with the provided operator>, top then returns an entry with the smallest priority. Put the entry for the start, {.parent = std::nullopt, .vertex = start, .priority = 0}, into to_explore. While to_explore is not empty, take out an entry with the smallest priority with top and pop. If its vertex v is not visited, mark v visited, record the entry's priority as distances[v] and, if the entry has a parent, record that parent as parents[v]. Then, for every neighbor w of v, put an entry with parent v, vertex w, and priority equal to the entry's priority plus the travel time of the road from v to w into to_explore. The search ends when to_explore is empty.
+
+FastestTime calls Dijkstra with from as the start, then reads distances for to, returning -1 when distances has no entry for to. FastestRoute calls Dijkstra with from as the start, then follows parents from to back to from and reverses the resulting sequence.
+
+Constraints
+
+Your code must compile with clang++ using the c++20 standard without errors under -Wall -Wextra -Werror -pedantic.
+
+You may include only the following headers: "gps_navigator.hpp", "entry.hpp", <functional>, <map>, <optional>, <queue>, <set>, <string>, <vector>.
+
+Write the path reconstruction yourself. You may not use library search, counting, minimum-selection, reversal, or other algorithm functions.
+
+Files
+includes/entry.hpp
+includes/gps_navigator.hpp
+includes/graph_adj_list.hpp
+src/driver.cc
+src/gps_navigator.cc
+src/solution.cc
