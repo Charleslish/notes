@@ -1,0 +1,47 @@
+Train Line Iterator
+
+A TrainLine stores stations as a singly linked list. Provide a forward-moving iterator so range-for visits stations in insertion order:
+
+for (const auto& station : line) {
+  std::cout << station.name << std::endl;
+}
+
+Station
+The provided station.hpp is unchanged and the grader supplies its own copy.
+Public members: std::string name (station name), double distance_from_start (miles), and Station* next (next station or nullptr at the end).
+
+TrainLine
+Provided: default constructor for an empty line, destructor deleting every station, deleted copy constructor and copy assignment, void AddStation(const std::string& name, double distance_from_start) to append a station, and unsigned int Size() const.
+TrainLineIterator begin() returns the first station or end if the line is empty.
+TrainLineIterator end() holds nullptr.
+The provided private Station* head_ holds the first station or nullptr, and unsigned int size_ records the station count.
+
+TrainLineIterator
+The iterator stores the current station address. A copied iterator has an independent position. Stations with the same name and distance still occupy distinct nodes, and dereference must expose the actual station. The grader assigns 15 points to node identity. This exercise gives the iterator enough operations for traversal without requiring the entire forward-iterator contract. Implement every marked function and run the example driver.
+
+Public interface
+using iterator_category = std::forward_iterator_tag;
+using iterator_concept = std::forward_iterator_tag;
+using value_type = Station;
+using difference_type = std::ptrdiff_t;
+using pointer = Station*;
+using reference = Station&;
+TrainLineIterator(Station* node) saves node; nullptr represents end.
+Station& operator*() const returns the current station by reference.
+TrainLineIterator& operator++() follows node_->next and returns itself by reference.
+bool operator!=(const TrainLineIterator& other) const compares node addresses.
+The private Station* node_ tracks the current station or nullptr.
+
+Constraints
+Compile with clang++ in C++20 mode under -Wall -Wextra -Werror -pedantic.
+Follow next pointers yourself without library algorithms that search, scan, or measure a range.
+Declare member functions in headers and define them in their corresponding .cc files.
+Allowed headers: station.hpp, train_line.hpp, train_line_iterator.hpp, <string>, <iterator>, <cstddef>, and <stdexcept>.
+
+Files
+includes/station.hpp
+includes/train_line.hpp
+includes/train_line_iterator.hpp
+src/driver.cc
+src/train_line.cc
+src/train_line_iterator.cc

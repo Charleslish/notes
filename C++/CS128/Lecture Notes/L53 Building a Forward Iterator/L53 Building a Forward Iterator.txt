@@ -1,0 +1,23 @@
+Building a Forward Iterator
+    From Using Iterators to Building Them
+        A custom list can support range-for by exposing the same traversal operations as library containers.
+    What the Iterator Needs to Know
+        The list owns its nodes; the iterator stores only its current node address.
+    The Iterator Class
+        Independent copies keep separate positions in the same list.
+    Dereference: operator*
+        Return a reference to the current node's element for direct access.
+    Advance: operator++
+        Follow next and return the advanced iterator by reference.
+    Compare: operator!=
+        Compare node addresses to distinguish positions even when the values are equal.
+    begin() and end()
+        Begin holds the head and end holds nullptr; the two are equal for an empty list.
+    Tracing the Loop Through Our Iterator
+        Range-for initializes both bounds, compares them, dereferences, and increments.
+    The Type Aliases
+        The category, concept, value, difference, pointer, and reference aliases describe an iterator to generic code.
+    Iterators in Your Own Words
+        Generic traversal expresses how to move and read without depending on the internal representation.
+    Summary
+        Node ownership and traversal state are separate responsibilities.
