@@ -1,0 +1,25 @@
+Completing the Iterator Contract
+    What We Have So Far
+        A node pointer and basic traversal operators already support range-for.
+    Equality: operator==
+        Compare positions by node address, including null.
+    Postfix Increment: operator++(int)
+        Copy the old position, advance the original, and return the old copy.
+    Default Constructor
+        A null-initialized iterator compares equal to the end position.
+    Member Access: operator->
+        Return a pointer to the current element.
+    Read-Only Iteration: const_iterator
+        Const traversal exposes const element access while allowing the iterator to advance.
+    The duplication problem
+        Mutable and read-only traversal share the same navigation logic.
+    Introducing std::conditional_t
+        Select one of two types at compile time.
+    A bool template parameter
+        IsConst controls the pointer and reference aliases.
+    The Complete Forward Iterator
+        Independent copies and the standard aliases satisfy the forward-iterator concept.
+    The interface of our completed list iterator
+        Mutable begin and end yield iterator; const overloads and cbegin and cend yield const_iterator.
+    Summary
+        Use a forward-iterator concept check and algorithms such as adjacent_find to exercise the resulting contract.

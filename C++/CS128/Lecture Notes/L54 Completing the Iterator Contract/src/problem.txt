@@ -1,0 +1,33 @@
+Complete SLL Forward Iterator
+
+Complete the marked definitions in sll_iterator.hpp and singly_linked_list.hpp. Both mutable and read-only iterator types must satisfy std::forward_iterator and the multi-pass guarantee: copies store independent positions, and copies at the same node reach the same next node when each is incremented once. Compiler-generated copying is sufficient. Support range-for, std::find, and std::count.
+
+SLLIterator<T, IsConst>
+iterator_category and iterator_concept are std::forward_iterator_tag.
+value_type is T. difference_type is std::ptrdiff_t.
+pointer is std::conditional_t<IsConst, const T*, T*>.
+reference is std::conditional_t<IsConst, const T&, T&>.
+The provided default constructor sets private Node<T>* node_ to nullptr through its initializer. The Node<T>* constructor saves the node.
+operator*() const returns a reference to the actual node data.
+operator->() const returns its address.
+Prefix operator++ follows next and returns *this by reference.
+Postfix operator++(int) saves the old position by value, advances the original using prefix increment, and returns the saved copy.
+operator== compares node addresses, including nullptr. operator!= gives the opposite result.
+Two distinct nodes holding equal data compare unequal as positions, and comparing iterators must work when T has no equality operator. A const-qualified mutable iterator can still expose T&, while a read-only iterator exposes const T&.
+
+SinglyLinkedList<T>
+iterator aliases SLLIterator<T>; const_iterator aliases SLLIterator<T, true>.
+Provided: default constructor, destructor deleting all nodes, deleted copy construction and copy assignment, PushFront(const T& value), Size() const, and private head_ and size_.
+Mutable begin() and end() construct iterators holding head_ and nullptr respectively. Const overloads and cbegin() const / cend() const return const iterators holding the corresponding positions.
+
+Node<T> is provided and unchanged. Its constructor takes the stored value. Its public members are T data and Node<T>* next, with nullptr marking the final link. The grader uses its own node.hpp.
+
+The driver exercises postfix increment on a three-element list. The starter reports an unfinished operation; the completed driver shows both the saved position and the advanced position.
+
+Compile using clang++ C++20 with -Wall -Wextra -Werror -pedantic. Keep data members private. Follow next pointers without library algorithms that search, scan, or measure a range. Permitted headers are node.hpp, singly_linked_list.hpp, sll_iterator.hpp, <string>, <iterator>, <cstddef>, <type_traits>, and <stdexcept>.
+
+Files
+includes/node.hpp
+includes/singly_linked_list.hpp
+includes/sll_iterator.hpp
+src/driver.cc
