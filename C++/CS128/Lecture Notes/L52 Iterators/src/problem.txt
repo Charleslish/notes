@@ -1,0 +1,19 @@
+Pattern Hunter
+
+Implement five templates in pattern_hunter.hpp for half-open ranges that may be subranges of vector<int>, list<int>, or forward_list<int>. Traverse each range once using independent position copies, *it, ++it and iterator equality or inequality.
+
+FindPeak(begin, end) returns the first element strictly larger than both immediate neighbors.
+FindValley(begin, end) returns the first element strictly smaller than both immediate neighbors.
+FirstAscendingTriple(begin, end) returns the start of the first consecutive a, b, c satisfying a < b && b < c.
+The three functions return end if no match exists, including ranges shorter than three elements. Keep three copied iterator positions for the moving window.
+
+IsMonotonic(begin, end) returns Monotonicity::Increasing if every adjacent pair increases strictly, Monotonicity::Decreasing if every pair decreases strictly, and Monotonicity::Neither otherwise. An empty or singleton range is Increasing. Adjacent equal elements yield Neither. Preserve the provided monotonicity.hpp.
+
+LongestRun(begin, end) returns std::pair<Iterator, Iterator> bracketing the longest run of consecutive equal elements as a half-open range. Break ties by first occurrence. Return (end, end) for an empty range. Track the beginning of the current run separately from the scan position. Construct the pair directly or with std::make_pair.
+
+Compile with clang++ C++20 and -Wall -Wextra -Werror -pedantic. Only monotonicity.hpp and <utility> may be included. Write traversal yourself without library algorithms that search, scan, compare, or classify ranges.
+
+Files
+includes/monotonicity.hpp
+includes/pattern_hunter.hpp
+src/driver.cc

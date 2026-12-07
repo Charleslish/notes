@@ -1,0 +1,43 @@
+Iterators
+    An Algorithm That Works Everywhere
+        Find uses a range and returns the matching position or its end.
+    The Abstraction
+        An iterator represents a position in a sequence.
+    The Three Core Operations
+        Dereference reads the element, increment advances, and comparison detects the end.
+    An Iterator Remembers Its Position
+        A vector iterator can track an address, a list iterator a node, and a set iterator a tree position.
+    begin() and end()
+        A range includes begin and excludes end.
+    Why "one past the end"
+        The sentinel permits one uniform stopping rule and cannot be dereferenced.
+    Traversing a container
+        Check against end before reading an element.
+    Iterators with maps
+        Dereference exposes a key/value pair; its key is const.
+    Read-Only Iteration with const_iterator
+        A const_iterator can advance and exposes a const element.
+    Iterator Invalidation
+        Container mutations can make existing positions unusable.
+    How insertion changes a list traversal
+        Insertion preserves list iterators but may change which element follows a position.
+    The safe pattern: erase returns the next iterator
+        Assign the return value of erase before continuing.
+    Building a Generic Find
+        Use iterator comparison, dereference and increment without depending on container storage.
+    Inside the Range-Based for-Statement
+        The loop obtains both bounds, compares, dereferences and advances.
+    Some Algorithms Need More
+        Algorithm requirements determine which iterator operations must be available.
+    Forward Iterators
+        Independent copies allow multiple passes.
+    Bidirectional Iterators
+        Decrement moves to the preceding position.
+    Random Access Iterators
+        Offsets and jumps take constant time.
+    Which Container Gets Which Category?
+        Vector supports random access; list and set are bidirectional; forward_list is forward.
+    Matching Algorithms to Containers
+        Generic sort requires random access; list supplies its own sort.
+    Summary
+        Use the range bounds and respect the iterator's supported operations and lifetime.
